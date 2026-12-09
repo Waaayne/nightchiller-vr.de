@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightChiller VR</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6ead0'/%3E%3C/svg%3E">
+<style>
+  :root { --moon: #f6ead0; --text: #f1f0ff; --water: #101a40; --size: clamp(5rem, 14vw, 11rem); }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 64fr 36fr;
+    color: var(--text);
+    background: var(--water);
+    font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+  }
+  .sky {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: calc(var(--size) + 4rem) 8vw 3rem;
+    background: linear-gradient(#141c46 0%, #2f3475 55%, #8a6a9e 90%, #d8968f 100%);
+  }
+  .moon {
+    position: absolute;
+    top: 3rem;
+    right: 12vw;
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--moon);
+    box-shadow: 0 0 80px 10px rgb(246 234 208 / .3);
+  }
+  h1 { font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.02em; }
+  p { margin-top: 1rem; font-size: 1.25rem; }
+  a {
+    margin-top: 1.75rem;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    background: var(--moon);
+    color: var(--water);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  a:hover { background: #fff; }
+  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .water { position: relative; overflow: hidden; }
+  /* Spiegelung des Mondes: Streifen unter dem Mond */
+  .water::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 12vw;
+    width: var(--size);
+    background: repeating-linear-gradient(transparent 0 11px, var(--moon) 11px 15px);
+    clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
+    mask-image: linear-gradient(#000, transparent 90%);
+    opacity: .7;
+    animation: ripple 5s ease-in-out infinite alternate;
+  }
+  @keyframes ripple { to { background-position: 0 15px; transform: scaleX(1.12); } }
+  @media (prefers-reduced-motion: reduce) { .water::before { animation: none; } }
+</style>
+</head>
+<body>
+  <main class="sky">
+    <div class="moon" aria-hidden="true"></div>
+    <h1>NightChiller VR</h1>
+    <p>Hier entsteht gerade etwas.</p>
+    <a href="https://github.com/Waaayne">Mein GitHub</a>
+  </main>
+  <div class="water" aria-hidden="true"></div>
+</body>
+</html>
