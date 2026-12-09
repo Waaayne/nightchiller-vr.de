@@ -3,77 +3,219 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NightChiller VR</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6ead0'/%3E%3C/svg%3E">
+<meta name="description" content="NightChiller – die deutsche VRChat Community für entspannte Abende, Events und neue Freundschaften.">
+<title>NightChiller – Deutsche VRChat Community</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23daff01'/%3E%3C/svg%3E">
 <style>
-  :root { --moon: #f6ead0; --text: #f1f0ff; --water: #101a40; --size: clamp(5rem, 14vw, 11rem); }
-  * { box-sizing: border-box; margin: 0; }
-  body {
-    min-height: 100svh;
-    display: grid;
-    grid-template-rows: 64fr 36fr;
-    color: var(--text);
-    background: var(--water);
-    font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
-  }
-  .sky {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
-    padding: calc(var(--size) + 4rem) 8vw 3rem;
-    background: linear-gradient(#141c46 0%, #2f3475 55%, #8a6a9e 90%, #d8968f 100%);
-  }
-  .moon {
-    position: absolute;
-    top: 3rem;
-    right: 12vw;
-    width: var(--size);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: var(--moon);
-    box-shadow: 0 0 80px 10px rgb(246 234 208 / .3);
-  }
-  h1 { font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; letter-spacing: -.02em; }
-  p { margin-top: 1rem; font-size: 1.25rem; }
-  a {
-    margin-top: 1.75rem;
-    padding: .7rem 1.4rem;
-    border-radius: 999px;
-    background: var(--moon);
-    color: var(--water);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  a:hover { background: #fff; }
-  a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .water { position: relative; overflow: hidden; }
-  /* Spiegelung des Mondes: Streifen unter dem Mond */
-  .water::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 12vw;
-    width: var(--size);
-    background: repeating-linear-gradient(transparent 0 11px, var(--moon) 11px 15px);
-    clip-path: polygon(0 0, 100% 0, 68% 100%, 32% 100%);
-    mask-image: linear-gradient(#000, transparent 90%);
-    opacity: .7;
-    animation: ripple 5s ease-in-out infinite alternate;
-  }
-  @keyframes ripple { to { background-position: 0 15px; transform: scaleX(1.12); } }
-  @media (prefers-reduced-motion: reduce) { .water::before { animation: none; } }
+  :root { --bg: #111113; --alt: #1c1d1f; --line: #323336; --neon: #daff01; --muted: #b4b5ba; --lila: #c78cdb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: #fff; font: 16px/1.6 Inter, system-ui, "Segoe UI", sans-serif; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; }
+  svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+
+  header { position: sticky; top: 0; z-index: 1; background: var(--alt); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-block: .8rem; }
+  .logo { color: var(--neon); font-size: 1.5rem; font-weight: 800; }
+  nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; font-weight: 600; font-size: .95rem; }
+  nav a { padding-block: .3rem; border-bottom: 2px solid transparent; }
+  nav a:hover, nav a[aria-current] { color: var(--neon); }
+  nav a[aria-current] { border-color: var(--neon); }
+
+  @media (max-width: 480px) { nav { width: 100%; justify-content: space-between; gap: .25rem; font-size: .88rem; } }
+  main { min-height: 60vh; }
+  section { padding-block: 4.5rem; }
+  .alt { background: var(--alt); }
+  .mitte { text-align: center; }
+  h1 { font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); line-height: 1.2; margin-bottom: .8rem; }
+  .kopf { padding-block: 3.5rem; }
+  .kopf h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); }
+  .lead { max-width: 36rem; margin: 1rem auto 0; font-size: 1.1rem; color: #dcdde0; }
+  .neon { color: var(--neon); }
+  .pille { display: inline-block; margin-bottom: 1.5rem; padding: .35rem 1.1rem; border: 1px solid var(--neon); border-radius: 99px; color: var(--neon); background: #daff0118; font-size: .9rem; font-weight: 700; }
+  .knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+  .knopf { padding: .8rem 1.8rem; border: 2px solid var(--line); border-radius: 10px; font-weight: 700; }
+  .knopf:hover { border-color: var(--neon); }
+  .knopf.voll { background: var(--neon); border-color: var(--neon); color: var(--bg); }
+
+  .raster { display: grid; gap: 1.25rem; margin-top: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  .drei { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .zwei { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .karte { background: var(--alt); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+  .karte h3 { margin-block: 1rem .4rem; font-size: 1.1rem; }
+  .karte p { color: var(--muted); font-size: .95rem; }
+  .symbol { display: inline-flex; padding: .7rem; border-radius: 12px; background: #daff0120; color: var(--neon); }
+
+  .bild { padding: 0; overflow: hidden; }
+  .bild img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+  .bild figcaption { padding: 1rem; font-weight: 600; }
+  .bild small { display: block; color: var(--muted); font-weight: 400; }
+
+  .rolle { display: flex; align-items: center; justify-content: center; gap: .6rem; margin-top: 3rem; font-size: 1.5rem; }
+  .rolle svg { color: var(--neon); }
+  .rolle + .raster { margin-top: 1.5rem; }
+  .avatar { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--neon); background: var(--bg); object-fit: cover; }
+  .marke { display: inline-block; margin-bottom: .8rem; padding: 0 .9rem; border: 1px solid var(--neon); border-radius: 99px; color: var(--neon); font-size: .8rem; font-weight: 700; }
+  .marke.mod { border-color: var(--lila); color: var(--lila); }
+  .mitglied { display: flex; align-items: center; gap: 1rem; padding: 1rem; }
+  .mitglied .avatar { width: 56px; height: 56px; border-color: var(--line); }
+  .mitglied h3 { margin: 0; }
+  .mitglied div { min-width: 0; overflow-wrap: anywhere; }
+
+  .nummer { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--neon); color: var(--bg); font-size: 1.4rem; font-weight: 800; }
+  .haken { display: flex; align-items: center; gap: .7rem; padding: 1rem; border-radius: 10px; background: #27282b; font-weight: 600; font-size: .95rem; }
+  .haken svg { color: var(--neon); width: 20px; }
+  .weg { display: flex; align-items: center; gap: 1rem; max-width: 460px; margin: 1rem auto 0; text-align: left; padding: 1rem 1.3rem; }
+  .weg:hover { border-color: var(--neon); }
+  .weg > svg { color: var(--neon); }
+  .weg span { flex: 1; font-weight: 700; }
+  .weg small { display: block; color: var(--muted); font-weight: 400; }
+
+  .hinweis { margin-top: 1rem; color: var(--muted); font-size: .85rem; }
+
+  footer { background: var(--alt); border-top: 1px solid var(--line); padding-block: 3rem 1.5rem; color: var(--muted); font-size: .92rem; }
+  footer .spalten { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  footer h3 { color: #fff; font-size: 1rem; margin-bottom: .7rem; }
+  footer li { list-style: none; margin-bottom: .35rem; }
+  footer a:hover { color: var(--neon); }
+  .copy { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); text-align: center; font-size: .85rem; }
 </style>
 </head>
 <body>
-  <main class="sky">
-    <div class="moon" aria-hidden="true"></div>
-    <h1>NightChiller VR</h1>
-    <p>Hier entsteht gerade etwas.</p>
-    <a href="https://github.com/Waaayne">Mein GitHub</a>
-  </main>
-  <div class="water" aria-hidden="true"></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">NightChiller</a>
+    <nav aria-label="Hauptmenü">
+      <a href="#home">Home</a>
+      <a href="#galerie">Galerie</a>
+      <a href="#team">Team</a>
+      <a href="#mitglieder">Mitglieder</a>
+      <a href="#beitreten">Beitreten</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt"></main>
+<noscript><p class="wrap">Bitte aktiviere JavaScript, um die Seite zu sehen.</p></noscript>
+<footer>
+  <div class="wrap">
+    <div class="spalten">
+      <div><p class="logo">NightChiller</p><p>Die deutsche VRChat Community für entspannte Abende und neue Freundschaften.</p></div>
+      <div><h3>Navigation</h3><ul><li><a href="#home">Home</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#team">Team</a></li><li><a href="#mitglieder">Mitglieder</a></li></ul></div>
+      <div><h3>Community</h3><ul><li><a href="#beitreten">Beitreten</a></li><li><a data-link="discord">Discord Server</a></li><li><a data-link="vrchat">VRChat Gruppe</a></li></ul></div>
+      <div><h3>Über uns</h3><p>NightChiller wurde <span id="gegruendet"></span> gegründet und bietet eine freundliche deutsche VRChat-Community.</p></div>
+    </div>
+    <p class="copy">© <span id="jahr"></span> NightChiller. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+
+<script src="daten.js"></script>
+<script>
+const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I = {
+  leute: icon('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 14a7 7 0 0 1 4 7"/>'),
+  kalender: icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+  gamepad: icon('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>'),
+  chat: icon('<path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4z"/>'),
+  schild: icon('<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>'),
+  orden: icon('<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>'),
+  haken: icon('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>'),
+  pfeil: icon('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+};
+
+const avatar = p => `<img class="avatar" loading="lazy" alt="" src="${p.bild || "https://api.dicebear.com/7.x/avataaars/svg?seed=" + encodeURIComponent(p.name)}">`;
+const beispiel = () => DATEN.beispieldaten ? '<p class="hinweis">Beispielinhalte, die echten folgen.</p>' : "";
+const kopf = (titel, text) => `<section class="alt kopf mitte"><div class="wrap"><h1>${titel}</h1><p class="lead">${text}</p>${titel === "Werde Teil von NightChiller" ? "" : beispiel()}</div></section>`;
+const person = (p, rolle, klasse) => `<article class="karte mitte">${avatar(p)}<h3>${p.name}</h3><span class="marke ${klasse}">${rolle}</span><p>${p.text}</p></article>`;
+const karte = (symbol, titel, text) => `<article class="karte"><span class="symbol">${symbol}</span><h3>${titel}</h3><p>${text}</p></article>`;
+const schritt = (n, titel, text) => `<li class="karte mitte"><span class="nummer">${n}</span><h3>${titel}</h3><p>${text}</p></li>`;
+const weg = (url, symbol, titel, text) => `<a class="karte weg" href="${url}" target="_blank" rel="noopener">${symbol}<span>${titel}<small>${text}</small></span>${I.pfeil}</a>`;
+
+const SEITEN = {
+  home: () => `
+    <section class="mitte"><div class="wrap">
+      <p class="pille">🎮 Deutsche VRChat Community</p>
+      <h1>Willkommen bei <span class="neon">NightChiller</span></h1>
+      <p class="lead">Willkommen bei NightChiller – der deutschen VRChat Community für entspannte Abende, spannende Events und neue Freundschaften!</p>
+      <div class="knoepfe">
+        <a class="knopf voll" href="${DATEN.discord}" target="_blank" rel="noopener">Discord beitreten</a>
+        <a class="knopf" href="#beitreten">Mehr erfahren</a>
+      </div>
+    </div></section>
+    <section><div class="wrap mitte">
+      <h2>Was wir bieten</h2>
+      <p class="lead">NightChiller ist mehr als nur eine Community – wir sind eine Familie!</p>
+      <div class="raster" style="text-align:left">
+        ${karte(I.leute, "Freundliche Community", "Triff neue Leute aus ganz Deutschland und knüpfe echte Freundschaften in VRChat.")}
+        ${karte(I.kalender, "Regelmäßige Events", "Von Game Nights bis Neon-Partys – bei uns ist immer etwas los!")}
+        ${karte(I.gamepad, "Gemeinsames Gaming", "Erkunde mit uns neue VRChat-Welten und erlebe spannende Abenteuer.")}
+        ${karte(I.chat, "Aktiver Discord", "Bleib mit unserer Community auch außerhalb von VRChat in Kontakt.")}
+      </div>
+    </div></section>
+    <section class="alt mitte"><div class="wrap">
+      <h2>Bereit, Teil von NightChiller zu werden?</h2>
+      <p class="lead">Schließe dich unserer wachsenden Community an und erlebe unvergessliche Momente in VRChat!</p>
+      <div class="knoepfe"><a class="knopf voll" href="#beitreten">Jetzt beitreten</a><a class="knopf" href="#team">Unser Team kennenlernen</a></div>
+    </div></section>`,
+
+  galerie: () => kopf("Galerie", "Einblicke in unsere Community-Events und unvergessliche Momente in VRChat") + `
+    <section><div class="wrap"><div class="raster drei" style="margin-top:0">
+      ${DATEN.galerie.map(g => `<figure class="karte bild">
+        <img loading="lazy" alt="" src="${g.bild.startsWith("photo-") ? "https://images.unsplash.com/" + g.bild + "?w=800&q=75&auto=format&fit=crop" : g.bild}">
+        <figcaption>${g.text}<small>${g.datum}</small></figcaption></figure>`).join("")}
+    </div></div></section>`,
+
+  team: () => kopf("Unser Team", "Die Menschen hinter NightChiller – immer für euch da!") + `
+    <section style="padding-top:1rem"><div class="wrap">
+      <h2 class="rolle">${I.schild}Administratoren</h2>
+      <div class="raster zwei">${DATEN.admins.map(p => person(p, "Admin", "")).join("")}</div>
+      <h2 class="rolle">${I.orden}Moderatoren</h2>
+      <div class="raster">${DATEN.mods.map(p => person(p, "Moderator", "mod")).join("")}</div>
+    </div></section>`,
+
+  mitglieder: () => kopf("Community-Mitglieder", `${DATEN.mitglieder.length} aktive Mitglieder in unserer Community`) + `
+    <section><div class="wrap"><div class="raster drei" style="margin-top:0">
+      ${DATEN.mitglieder.map(p => `<article class="karte mitglied">${avatar(p)}<div><h3>${p.name}</h3><p>Beigetreten: ${p.seit}</p></div></article>`).join("")}
+    </div></div></section>`,
+
+  beitreten: () => kopf("Werde Teil von NightChiller", "Schließe dich unserer wachsenden VRChat-Community an und erlebe unvergessliche Momente!") + `
+    <section><div class="wrap">
+      <h2>So trittst du bei</h2>
+      <ol class="raster" style="margin-top:1rem; list-style:none">
+        ${schritt(1, "Discord beitreten", "Tritt unserem Discord-Server bei und stelle dich kurz vor.")}
+        ${schritt(2, "VRChat-Gruppe beitreten", "Folge dem Link zu unserer VRChat-Gruppe und tritt bei.")}
+        ${schritt(3, "Events besuchen", "Schau bei unseren regelmäßigen Events vorbei und hab Spaß!")}
+      </ol>
+    </div></section>
+    <section class="alt"><div class="wrap">
+      <h2>Was dich erwartet</h2>
+      <div class="raster drei" style="margin-top:1rem">
+        ${["Freundliche und aktive deutschsprachige Community", "Regelmäßige Events und Game Nights", "Unterstützung für VRChat-Anfänger", "Gemeinsame Erkundung neuer Welten", "Aktiver Discord mit verschiedenen Kanälen", "Familienfreundlich (es gelten die Altersgrenzen von VRChat und Discord)"].map(t => `<p class="haken">${I.haken}${t}</p>`).join("")}
+      </div>
+    </div></section>
+    <section class="mitte"><div class="wrap">
+      <h2>Bereit loszulegen?</h2>
+      <p class="lead">Wähle deinen bevorzugten Weg, um mit uns in Kontakt zu treten:</p>
+      ${weg(DATEN.discord, I.chat, "Discord Server", "Tritt unserem Server bei")}
+      ${weg(DATEN.vrchat, I.leute, "VRChat Gruppe", "Folge unserer Gruppe")}
+    </div></section>`,
+};
+
+function zeigen() {
+  const name = Object.hasOwn(SEITEN, location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.getElementById("inhalt").innerHTML = SEITEN[name]();
+  for (const a of document.querySelectorAll("nav a"))
+    a.toggleAttribute("aria-current", a.hash === "#" + name);
+  scrollTo(0, 0);
+}
+for (const a of document.querySelectorAll("[data-link]")) {
+  a.href = DATEN[a.dataset.link]; a.target = "_blank"; a.rel = "noopener";
+}
+document.getElementById("gegruendet").textContent = DATEN.gegruendet;
+document.getElementById("jahr").textContent = new Date().getFullYear();
+addEventListener("hashchange", zeigen);
+zeigen();
+</script>
 </body>
 </html>
