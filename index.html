@@ -24,6 +24,7 @@
   nav a[aria-current] { border-color: var(--neon); }
 
   @media (max-width: 480px) { nav { width: 100%; justify-content: space-between; gap: .25rem; font-size: .88rem; } }
+  .karte h3 { overflow-wrap: anywhere; }
   main { min-height: 60vh; }
   section { padding-block: 4.5rem; }
   .alt { background: var(--alt); }
@@ -62,6 +63,7 @@
   .marke.owner { background: var(--neon); color: var(--bg); }
   .marke:last-child { margin-bottom: 0; }
   .einzeln { max-width: 360px; margin-inline: auto; }
+  @media (max-width: 560px) { .mods { grid-template-columns: 1fr 1fr; gap: .75rem; } .mods .karte { padding: 1.2rem .5rem; } }
   .mitglied { display: flex; align-items: center; gap: 1rem; padding: 1rem; }
   .mitglied .avatar { width: 56px; height: 56px; border-color: var(--line); }
   .mitglied h3 { margin: 0; }
@@ -174,7 +176,7 @@ const SEITEN = {
       <h2 class="rolle">${I.schild}Administratoren</h2>
       <div class="raster zwei">${DATEN.admins.map(p => person(p, "Admin", "")).join("")}</div>
       <h2 class="rolle">${I.orden}Moderatoren</h2>
-      <div class="raster">${DATEN.mods.map(p => person(p, "Moderator", "mod")).join("")}</div>
+      <div class="raster mods">${DATEN.mods.map(p => person(p, "Moderator", "mod")).join("")}</div>
     </div></section>`,
 
   mitglieder: () => kopf("Community-Mitglieder", `${DATEN.mitglieder.length} aktive Mitglieder in unserer Community`) + `
