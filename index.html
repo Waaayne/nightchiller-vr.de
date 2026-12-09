@@ -59,6 +59,9 @@
   .avatar { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--neon); background: var(--bg); object-fit: cover; }
   .marke { display: inline-block; margin-bottom: .8rem; padding: 0 .9rem; border: 1px solid var(--neon); border-radius: 99px; color: var(--neon); font-size: .8rem; font-weight: 700; }
   .marke.mod { border-color: var(--lila); color: var(--lila); }
+  .marke.owner { background: var(--neon); color: var(--bg); }
+  .marke:last-child { margin-bottom: 0; }
+  .einzeln { max-width: 360px; margin-inline: auto; }
   .mitglied { display: flex; align-items: center; gap: 1rem; padding: 1rem; }
   .mitglied .avatar { width: 56px; height: 56px; border-color: var(--line); }
   .mitglied h3 { margin: 0; }
@@ -72,8 +75,6 @@
   .weg > svg { color: var(--neon); }
   .weg span { flex: 1; font-weight: 700; }
   .weg small { display: block; color: var(--muted); font-weight: 400; }
-
-  .hinweis { margin-top: 1rem; color: var(--muted); font-size: .85rem; }
 
   footer { background: var(--alt); border-top: 1px solid var(--line); padding-block: 3rem 1.5rem; color: var(--muted); font-size: .92rem; }
   footer .spalten { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
@@ -104,7 +105,7 @@
       <div><p class="logo">NightChiller</p><p>Die deutsche VRChat Community für entspannte Abende und neue Freundschaften.</p></div>
       <div><h3>Navigation</h3><ul><li><a href="#home">Home</a></li><li><a href="#galerie">Galerie</a></li><li><a href="#team">Team</a></li><li><a href="#mitglieder">Mitglieder</a></li></ul></div>
       <div><h3>Community</h3><ul><li><a href="#beitreten">Beitreten</a></li><li><a data-link="discord">Discord Server</a></li><li><a data-link="vrchat">VRChat Gruppe</a></li></ul></div>
-      <div><h3>Über uns</h3><p>NightChiller wurde <span id="gegruendet"></span> gegründet und bietet eine freundliche deutsche VRChat-Community.</p></div>
+      <div><h3>Über uns</h3><p>NightChiller ist eine freundliche deutsche VRChat-Community.</p></div>
     </div>
     <p class="copy">© <span id="jahr"></span> NightChiller. Alle Rechte vorbehalten.</p>
   </div>
@@ -114,6 +115,7 @@
 <script>
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I = {
+  krone: icon('<path d="M3 7l5 4 4-7 4 7 5-4-2 12H5z"/>'),
   leute: icon('<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M18 14a7 7 0 0 1 4 7"/>'),
   kalender: icon('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
   gamepad: icon('<rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/>'),
@@ -125,9 +127,8 @@ const I = {
 };
 
 const avatar = p => `<img class="avatar" loading="lazy" alt="" src="${p.bild || "https://api.dicebear.com/7.x/avataaars/svg?seed=" + encodeURIComponent(p.name)}">`;
-const beispiel = () => DATEN.beispieldaten ? '<p class="hinweis">Beispielinhalte, die echten folgen.</p>' : "";
-const kopf = (titel, text) => `<section class="alt kopf mitte"><div class="wrap"><h1>${titel}</h1><p class="lead">${text}</p>${titel === "Werde Teil von NightChiller" ? "" : beispiel()}</div></section>`;
-const person = (p, rolle, klasse) => `<article class="karte mitte">${avatar(p)}<h3>${p.name}</h3><span class="marke ${klasse}">${rolle}</span><p>${p.text}</p></article>`;
+const kopf = (titel, text) => `<section class="alt kopf mitte"><div class="wrap"><h1>${titel}</h1><p class="lead">${text}</p></div></section>`;
+const person = (p, rolle, klasse) => `<article class="karte mitte">${avatar(p)}<h3>${p.name}</h3><span class="marke ${klasse}">${rolle}</span>${p.text ? `<p>${p.text}</p>` : ""}</article>`;
 const karte = (symbol, titel, text) => `<article class="karte"><span class="symbol">${symbol}</span><h3>${titel}</h3><p>${text}</p></article>`;
 const schritt = (n, titel, text) => `<li class="karte mitte"><span class="nummer">${n}</span><h3>${titel}</h3><p>${text}</p></li>`;
 const weg = (url, symbol, titel, text) => `<a class="karte weg" href="${url}" target="_blank" rel="noopener">${symbol}<span>${titel}<small>${text}</small></span>${I.pfeil}</a>`;
@@ -162,12 +163,14 @@ const SEITEN = {
   galerie: () => kopf("Galerie", "Einblicke in unsere Community-Events und unvergessliche Momente in VRChat") + `
     <section><div class="wrap"><div class="raster drei" style="margin-top:0">
       ${DATEN.galerie.map(g => `<figure class="karte bild">
-        <img loading="lazy" alt="" src="${g.bild.startsWith("photo-") ? "https://images.unsplash.com/" + g.bild + "?w=800&q=75&auto=format&fit=crop" : g.bild}">
+        <img loading="lazy" alt="" src="${g.bild}">
         <figcaption>${g.text}<small>${g.datum}</small></figcaption></figure>`).join("")}
     </div></div></section>`,
 
   team: () => kopf("Unser Team", "Die Menschen hinter NightChiller – immer für euch da!") + `
     <section style="padding-top:1rem"><div class="wrap">
+      <h2 class="rolle">${I.krone}Ownerin</h2>
+      <div class="raster einzeln">${DATEN.owner.map(p => person(p, "Ownerin", "owner")).join("")}</div>
       <h2 class="rolle">${I.schild}Administratoren</h2>
       <div class="raster zwei">${DATEN.admins.map(p => person(p, "Admin", "")).join("")}</div>
       <h2 class="rolle">${I.orden}Moderatoren</h2>
@@ -191,7 +194,7 @@ const SEITEN = {
     <section class="alt"><div class="wrap">
       <h2>Was dich erwartet</h2>
       <div class="raster drei" style="margin-top:1rem">
-        ${["Freundliche und aktive deutschsprachige Community", "Regelmäßige Events und Game Nights", "Unterstützung für VRChat-Anfänger", "Gemeinsame Erkundung neuer Welten", "Aktiver Discord mit verschiedenen Kanälen", "Familienfreundlich (es gelten die Altersgrenzen von VRChat und Discord)"].map(t => `<p class="haken">${I.haken}${t}</p>`).join("")}
+        ${["Freundliche und aktive deutschsprachige Community", "Regelmäßige Events und Game Nights", "Unterstützung für VRChat-Anfänger", "Gemeinsame Erkundung neuer Welten", "Aktiver Discord mit verschiedenen Kanälen", "Mindestalter 14 Jahre, von 22 bis 7 Uhr ab 18"].map(t => `<p class="haken">${I.haken}${t}</p>`).join("")}
       </div>
     </div></section>
     <section class="mitte"><div class="wrap">
@@ -202,6 +205,12 @@ const SEITEN = {
     </div></section>`,
 };
 
+// Seiten ohne Inhalt fehlen im Menü und fallen auf die Startseite zurück.
+for (const name of ["galerie", "mitglieder"])
+  if (!DATEN[name].length) {
+    delete SEITEN[name];
+    for (const a of document.querySelectorAll(`a[href="#${name}"]`)) (a.closest("li") || a).remove();
+  }
 function zeigen() {
   const name = Object.hasOwn(SEITEN, location.hash.slice(1)) ? location.hash.slice(1) : "home";
   document.getElementById("inhalt").innerHTML = SEITEN[name]();
@@ -212,7 +221,6 @@ function zeigen() {
 for (const a of document.querySelectorAll("[data-link]")) {
   a.href = DATEN[a.dataset.link]; a.target = "_blank"; a.rel = "noopener";
 }
-document.getElementById("gegruendet").textContent = DATEN.gegruendet;
 document.getElementById("jahr").textContent = new Date().getFullYear();
 addEventListener("hashchange", zeigen);
 zeigen();
